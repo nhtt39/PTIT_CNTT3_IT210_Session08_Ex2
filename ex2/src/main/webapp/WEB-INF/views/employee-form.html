@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Employee Form</title>
+</head>
+<body>
+
+<form th:action="@{/hr/add}" th:object="${employee}" method="post">
+
+    <label>Age:</label>
+    <input type="number" th:field="*{age}" />
+
+    <div style="color:red"
+         th:if="${#fields.hasErrors('age')}"
+         th:errors="*{age}">
+    </div>
+
+    <br>
+
+    <label>Email:</label>
+    <input type="text" th:field="*{email}" />
+
+    <div style="color:red"
+         th:if="${#fields.hasErrors('email')}"
+         th:errors="*{email}">
+    </div>
+
+    <br>
+
+    <button type="submit">Submit</button>
+
+</form>
+
+</body>
+</html>
